@@ -1,0 +1,183 @@
+.media-placeholder {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, #eef1fb 0%, #e3e8fa 100%);
+  border: 1.5px dashed #c6cdec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.media-placeholder__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.media-placeholder__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(0, 51, 204, 0.08);
+  color: var(--blue-600);
+}
+
+.media-placeholder__label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-gray);
+  line-height: 1.3;
+  max-width: 200px;
+}
+
+.media-placeholder__tag {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  z-index: 2;
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: #fff;
+  color: var(--blue-600);
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Variante oscura: usada en galerías sobre fondo degradado gris/azul */
+.media-placeholder--dark {
+  background: linear-gradient(165deg, #4b5471 0%, #232a3f 100%);
+  border: 1.5px dashed rgba(255, 255, 255, 0.25);
+}
+
+.media-placeholder--dark .media-placeholder__icon {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.media-placeholder--dark .media-placeholder__label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Variante circular: fotos de perfil / logos redondos */
+.media-placeholder--circle {
+  border-radius: 50%;
+  aspect-ratio: 1 / 1 !important;
+}
+
+/* Variante plana: para logos pequeños dentro de tarjetas */
+.media-placeholder--flat {
+  border-radius: var(--radius-sm);
+  border-width: 1.2px;
+}
+
+/* Con imagen real: quita el borde punteado y el fondo oscuro/degradado
+   (si no, se filtra como un borde negro detrás de las esquinas redondeadas) */
+.media-placeholder--has-image {
+  border: none;
+  background: #e9ecf6;
+}
+
+.media-placeholder__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Insignia de "video" sobre la miniatura (no usamos controles nativos ahí) */
+.media-placeholder__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(15, 18, 30, 0.55);
+  color: #fff;
+  pointer-events: none;
+}
+
+/* Flechas de navegación del carrusel */
+.media-placeholder__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(15, 18, 30, 0.55);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.15s ease;
+}
+
+.media-placeholder__arrow:hover {
+  background: rgba(15, 18, 30, 0.8);
+}
+
+.media-placeholder__arrow--left {
+  left: 0.5rem;
+}
+
+.media-placeholder__arrow--right {
+  right: 0.5rem;
+}
+
+/* Indicadores de posición del carrusel */
+.media-placeholder__dots {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.media-placeholder__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+.media-placeholder__dot--active {
+  background: #fff;
+}
+
+.media-placeholder--flat .media-placeholder__icon {
+  width: 28px;
+  height: 28px;
+}
+
+.media-placeholder--flat .media-placeholder__label {
+  font-size: 0.65rem;
+  max-width: 100px;
+}
